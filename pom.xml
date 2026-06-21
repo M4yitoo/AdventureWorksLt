@@ -61,6 +61,32 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
+			<plugin>
+				<groupId>com.microsoft.azure</groupId>
+				<artifactId>azure-webapp-maven-plugin</artifactId>
+				<version>2.13.0</version>
+				<configuration>
+					<subscriptionId>c5b1c403-6737-4e01-851f-ea8feba15ffc</subscriptionId>
+					<resourceGroup>Proyecto_POO</resourceGroup>
+					<appName>ordenes-mario-uv</appName>
+					<region>canadacentral</region>
+					<runtime>
+						<os>linux</os>
+						<javaVersion>java17</javaVersion>
+						<webContainer>java17</webContainer>
+					</runtime>
+					<deployment>
+						<resources>
+							<resource>
+								<directory>${project.basedir}/target</directory>
+								<includes>
+									<include>*.jar</include>
+								</includes>
+							</resource>
+						</resources>
+					</deployment>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 
