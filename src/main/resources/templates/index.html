@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Órdenes de Venta · AdventureWorks</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f0eb;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* Panel izquierdo — editorial */
+        .left {
+            background: #1c1917;
+            padding: 60px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100vh;
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 20px;
+            color: #fafaf9;
+            letter-spacing: -0.3px;
+        }
+
+        .logo span {
+            color: #a8956b;
+        }
+
+        .left-content { margin-top: auto; margin-bottom: auto; }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #a8956b;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 52px;
+            line-height: 1.1;
+            color: #fafaf9;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .left p {
+            color: #78716c;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 340px;
+        }
+
+        .divider {
+            width: 40px;
+            height: 2px;
+            background: #a8956b;
+            margin: 32px 0;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #57534e;
+            font-size: 13px;
+        }
+
+        .feature-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #a8956b;
+            flex-shrink: 0;
+        }
+
+        .left-footer {
+            color: #44403c;
+            font-size: 12px;
+        }
+
+        /* Panel derecho — formulario */
+        .right {
+            padding: 60px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #f5f0eb;
+        }
+
+        .form-header {
+            margin-bottom: 40px;
+        }
+
+        .form-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 28px;
+            color: #1c1917;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .form-header p {
+            color: #78716c;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1c1917;
+            margin-bottom: 8px;
+            letter-spacing: 0.2px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 13px 16px;
+            background: #fff;
+            border: 1.5px solid #e7e0d8;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'DM Sans', sans-serif;
+            color: #1c1917;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .field input::placeholder { color: #c4b9ac; }
+        .field input:focus { border-color: #a8956b; }
+        .field input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+        .field-hint {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #a8956b;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #1c1917;
+            color: #fafaf9;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: background 0.2s;
+            letter-spacing: 0.2px;
+        }
+
+        .btn:hover { background: #292524; }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 20px;
+            align-items: center;
+        }
+
+        .chips-label {
+            font-size: 12px;
+            color: #a8956b;
+            margin-right: 4px;
+        }
+
+        .chip {
+            padding: 5px 12px;
+            background: #ede8e3;
+            border-radius: 99px;
+            font-size: 12px;
+            color: #57534e;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.15s;
+            font-family: monospace;
+        }
+
+        .chip:hover {
+            background: #fff;
+            border-color: #a8956b;
+            color: #1c1917;
+        }
+
+        .error {
+            margin-top: 16px;
+            padding: 12px 14px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            color: #dc2626;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            body { grid-template-columns: 1fr; }
+            .left { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="left">
+        <div class="logo">Adventure<span>Works</span></div>
+
+        <div class="left-content">
+            <p class="eyebrow">Sales Management</p>
+            <h1>Consulta de<br>órdenes de<br>venta</h1>
+            <p>Accede al detalle completo de cualquier orden: productos, cantidades, precios y totales calculados en tiempo real.</p>
+
+            <div class="divider"></div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-dot"></div>
+                    Conectado a Azure SQL · AdventureWorksLT
+                </div>
+                <div class="feature">
+                    <div class="feature-dot"></div>
+                    Procesamiento paralelo con 2 hilos Java
+                </div>
+                <div class="feature">
+                    <div class="feature-dot"></div>
+                    Exportación automática a CSV
+                </div>
+            </div>
+        </div>
+
+        <div class="left-footer">Universidad Veracruzana · Proyecto Final POO</div>
+    </div>
+
+    <div class="right">
+        <div class="form-header">
+            <h2>Buscar orden</h2>
+            <p>Ingresa el número de identificación de la orden que quieres consultar.</p>
+        </div>
+
+        <form action="/buscar" method="post">
+            <div class="field">
+                <label for="ordenId">ID de la orden</label>
+                <input type="number" id="ordenId" name="ordenId" placeholder="Ej: 71774" required />
+                <p class="field-hint">Los IDs en AdventureWorksLT van del 71774 al 71946</p>
+            </div>
+            <button type="submit" class="btn">Ver detalle de la orden</button>
+        </form>
+
+        <div class="chips">
+            <span class="chips-label">Ejemplos rápidos:</span>
+            <span class="chip" onclick="document.getElementById('ordenId').value=71774">71774</span>
+            <span class="chip" onclick="document.getElementById('ordenId').value=71776">71776</span>
+            <span class="chip" onclick="document.getElementById('ordenId').value=71780">71780</span>
+            <span class="chip" onclick="document.getElementById('ordenId').value=71782">71782</span>
+        </div>
+
+        <div class="error" th:if="${error}" th:text="${error}"></div>
+    </div>
+</body>
+</html>
